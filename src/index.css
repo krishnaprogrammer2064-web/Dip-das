@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-espresso: #21130e;
+  --color-chocolate: #382317;
+  --color-walnut: #593820;
+  --color-amber: #b87525;
+  --color-gold: #d6a84b;
+  --color-champagne: #f4d58a;
+  --color-ivory: #fff1d6;
+  --color-taupe: #cebc9e;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #21130e;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #fff1d6 0%, #f4d58a 38%, #d6a84b 72%, #b87525 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-rule {
+  background: linear-gradient(90deg, transparent 0%, rgba(214, 168, 75, 0.58) 50%, transparent 100%);
+}
+
+/* Custom sleek scrollbar for modals/drawers */
+.luxury-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 168, 75, 0.4) rgba(33, 19, 14, 0.5);
+}
+.luxury-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.luxury-scroll::-webkit-scrollbar-track {
+  background: rgba(33, 19, 14, 0.5);
+}
+.luxury-scroll::-webkit-scrollbar-thumb {
+  background: rgba(214, 168, 75, 0.4);
+  border-radius: 999px;
+}
+
+/* Subtle luxury fade/rise keyframes for DOM transitions (compositor only) */
+@keyframes fadeRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes gentleScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cardReveal3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-14deg) scale(0.95) translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroReveal3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(6deg) rotateY(-6deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) rotateY(0deg) scale(1);
+  }
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gentle-scale {
+  animation: gentleScaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-card-reveal {
+  animation: cardReveal3D 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-style: preserve-3d;
+}
+
+.animate-hero-reveal {
+  animation: heroReveal3D 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-style: preserve-3d;
+}
+
+/* Solid range slider styling */
+input[type="range"].gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 241, 214, 0.22);
+  outline: none;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #d6a84b;
+  border: 2px solid #21130e;
+  cursor: pointer;
+}
+
+input[type="range"].gold-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #d6a84b;
+  border: 2px solid #21130e;
+  cursor: pointer;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise,
+  .animate-fade-in,
+  .animate-gentle-scale,
+  .animate-card-reveal,
+  .animate-hero-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

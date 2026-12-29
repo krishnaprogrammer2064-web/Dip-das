@@ -1,0 +1,6 @@
+{
+  "name": "Dip Das — 3D Birthday Experience",
+  "description": "An unforgettable, cinematic interactive 3D birthday celebration specially created by Krishna for dear Dip Das.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
